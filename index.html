@@ -67,6 +67,17 @@
             transform: scale(1.05) rotate(2deg);
             z-index: 10;
         }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
     </style>
 </head>
 <body class="text-gray-700 font-body min-h-screen flex flex-col items-center justify-center relative">
@@ -159,7 +170,7 @@
                     I love you so much.
                 </p>
 
-                <p class="mt-8 font-header text-xl text-right text-pink-500">- [@Rakesh]</p>
+                <p class="mt-8 font-header text-xl text-right text-pink-500">-❤️❤️❤️ </p>
                 
                 <div class="mt-12 pt-8 border-t border-pink-200 text-center">
                     <p class="text-sm text-gray-500 mb-4">Wait, there's one last thing...</p>
@@ -286,24 +297,50 @@
         }
 
         function triggerFinalSurprise() {
-            var duration = 2.5 * 1000;
-            var end = Date.now() + duration;
+            // Create hearts animation
+            const heartsContainer = document.createElement('div');
+            heartsContainer.id = 'hearts-container';
+            heartsContainer.style.position = 'fixed';
+            heartsContainer.style.top = '0';
+            heartsContainer.style.left = '0';
+            heartsContainer.style.width = '100%';
+            heartsContainer.style.height = '100%';
+            heartsContainer.style.pointerEvents = 'none';
+            heartsContainer.style.zIndex = '1000';
+            document.body.appendChild(heartsContainer);
 
-            (function frame() {
-                confetti({
-                    particleCount: 7, angle: 60, spread: 55, origin: { x: 0 },
-                    colors: ['#ff0000', '#ffd700', '#ffffff']
-                });
-                confetti({
-                    particleCount: 7, angle: 120, spread: 55, origin: { x: 1 },
-                    colors: ['#ff0000', '#ffd700', '#ffffff']
-                });
+            // Create multiple hearts
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createHeart(heartsContainer);
+                }, i * 100);
+            }
 
-                if (Date.now() < end) { requestAnimationFrame(frame); }
-            }());
-             setTimeout(() => {
-                window.location.href = "https://gitignore-virid.vercel.app/";
-            }, 2500);
+            // Remove hearts container after animation
+            setTimeout(() => {
+                if (heartsContainer.parentNode) {
+                    heartsContainer.parentNode.removeChild(heartsContainer);
+                }
+            }, 5000);
+        }
+
+        function createHeart(container) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '100%';
+            heart.style.animation = 'floatUp ' + (Math.random() * 3 + 2) + 's linear forwards';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            container.appendChild(heart);
+
+            // Remove heart after animation
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 5000);
         }
     </script>
 </body>
